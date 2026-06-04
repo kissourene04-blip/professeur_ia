@@ -1,9 +1,13 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 
-export default function MicButton() {
+type Props = {
+  onPress?: () => void;
+};
+
+export default function MicButton({ onPress }: Props) {
   return (
-    <TouchableOpacity style={styles.button}>
+    <TouchableOpacity style={styles.button} onPress={onPress}>
       <Text style={styles.text}>🎙️ Démarrer</Text>
     </TouchableOpacity>
   );
