@@ -7,7 +7,7 @@ import { login } from '../../store/slices/authSlice';
 import { loginUser } from '../../services/authService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function LoginScreen() {
+export default function LoginScreen({ navigation }: any) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -49,7 +49,8 @@ export default function LoginScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Connexion</Text>
+      <Text style={styles.title}>🎓 Professeur IA</Text>
+      <Text style={styles.subtitle}>Connexion</Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       <TextInput
         label="Email"
@@ -68,7 +69,16 @@ export default function LoginScreen() {
       />
       <Button title={loading ? '...' : 'Se connecter'} onPress={handleLogin} />
       <TouchableOpacity style={styles.secondaryButton} onPress={() => {}} disabled={loading}>
-        <Text style={styles.secondaryText}>Créer un compte</Text>
+        <Text style={styles.secondaryText}>Mot de passe oublié?</Text>
+      </TouchableOpacity>
+      <View style={styles.divider} />
+      <Text style={styles.registerPrompt}>Pas encore inscrit?</Text>
+      <TouchableOpacity 
+        style={styles.registerLink} 
+        onPress={() => navigation?.navigate('Register')} 
+        disabled={loading}
+      >
+        <Text style={styles.registerText}>Créer un compte</Text>
       </TouchableOpacity>
     </View>
   );
@@ -82,10 +92,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 28,
+    fontSize: 32,
+    fontWeight: '900',
+    marginBottom: 8,
+    color: '#1D4ED8',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 20,
     fontWeight: '700',
-    marginBottom: 20,
+    marginBottom: 24,
     color: '#0F172A',
+    textAlign: 'center',
   },
   error: {
     color: '#DC2626',
@@ -97,11 +115,38 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   secondaryButton: {
-    marginTop: 16,
+    marginTop: 12,
     alignItems: 'center',
   },
   secondaryText: {
     color: '#2563EB',
     fontWeight: '600',
+    fontSize: 14,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#E2E8F0',
+    marginVertical: 24,
+  },
+  registerPrompt: {
+    textAlign: 'center',
+    color: '#475569',
+    marginBottom: 12,
+    fontWeight: '500',
+  },
+  registerLink: {
+    backgroundColor: '#F0F9FF',
+    borderWidth: 2,
+    borderColor: '#1D4ED8',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  registerText: {
+    color: '#1D4ED8',
+    fontWeight: '700',
+    fontSize: 16,
+  },
+});
   },
 });
